@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SI Supervisi Akademik – Pembelajaran Mendalam</title>
+<style>
+:root{--p:#0f766e;--bg:#f4f6f8;--c:#fff;--t:#1f2937;--m:#6b7280;--b:#d9dee4}
+@media(prefers-color-scheme:dark){:root{--bg:#111827;--c:#1f2937;--t:#e5e7eb;--m:#9ca3af;--b:#374151;--p:#2dd4bf}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--t)}
+header{background:#0f766e;color:#fff;padding:12px 16px}header h1{margin:0;font-size:17px}header small{opacity:.85}
+nav{display:flex;gap:4px;flex-wrap:wrap;padding:8px 12px;background:var(--c);border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5}
+nav button{border:0;background:none;color:var(--t);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
+nav button.on{background:#0f766e;color:#fff}
+main{max-width:1000px;margin:0 auto;padding:14px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:14px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--m);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);font:inherit}
+textarea{min-height:70px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px}
+.btn{background:#0f766e;color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font:inherit}
+.btn.s{background:var(--bg);color:var(--t);border:1px solid var(--b)}.btn.d{background:#b91c1c}.btn.sm{padding:4px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--b);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg);font-size:13px}td.c,th.c{text-align:center;white-space:nowrap}
+tr.h td{background:var(--bg);font-weight:600}.wrap{overflow-x:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{flex:1;min-width:150px}
+.nilai{position:sticky;bottom:0;background:var(--c);border:1px solid var(--b);border-radius:12px;padding:10px 14px;margin:10px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:600}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--b);font-size:12px}
+.note{font-size:13px;color:var(--m)}#pr{display:none}
+@media print{body>*:not(#pr){display:none!important}#pr{display:block;color:#000;background:#fff;font:12px/1.35 'Times New Roman',serif}
+#pr table td,#pr table th{border:1px solid #000;padding:3px 5px;color:#000;background:none}#pr .h td{background:#eee}}
+</style></head><body>
+<header><h1>SI Supervisi Akademik – Pembelajaran Mendalam</h1><small id="sch"></small></header>
+<nav id="nav"></nav><main id="v"></main><div id="pr"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ===== INSTRUMEN (selaras Pembelajaran Mendalam; '#' = judul kelompok, tidak dinilai) ===== */
+const F=[
+{k:'F1',n:'1. Administrasi & Perencanaan',t:'ADMINISTRASI GURU (PERENCANAAN PEMBELAJARAN)',i:[
+'#A. Dokumen perencanaan dasar','Kalender Pendidikan','Program Tahunan (alokasi waktu, termasuk kegiatan kokurikuler)','Program Semester',
+'Capaian Pembelajaran (CP) dan Alur Tujuan Pembelajaran (ATP) sesuai fase','Jadwal tatap muka / jadwal pelajaran',
+'#B. Perangkat Pembelajaran Mendalam','Rencana Pembelajaran Mendalam (modul ajar) tersedia untuk setiap topik',
+'Hasil asesmen diagnostik dan pemetaan kebutuhan belajar murid (kognitif & non-kognitif)',
+'Keterkaitan Tujuan Pembelajaran dengan Dimensi Profil Lulusan terdokumentasi',
+'Rencana kemitraan pembelajaran (orang tua, komunitas, narasumber, lingkungan sekitar)','Rencana pemanfaatan teknologi digital dalam pembelajaran',
+'#C. Administrasi kelas & asesmen','Agenda / jurnal harian mengajar','Daftar nilai asesmen formatif dan sumatif',
+'Kriteria Ketercapaian Tujuan Pembelajaran (KKTP)','Absensi murid','Catatan refleksi guru dan tindak lanjut pembelajaran',
+'#D. Buku & sumber belajar','Buku pegangan guru','Buku teks / sumber belajar murid']},
+{k:'F2',n:'2. Rencana Pembelajaran Mendalam',t:'PENYUSUNAN RENCANA PEMBELAJARAN MENDALAM',i:[
+'#A. Identitas & analisis awal','Identitas (satuan pendidikan, mapel, kelas/fase, topik, alokasi waktu)',
+'Identifikasi kesiapan, minat, dan kebutuhan belajar murid (asesmen diagnostik)','Capaian Pembelajaran yang dituju',
+'Dimensi Profil Lulusan yang dikembangkan (8 dimensi) dipilih relevan dan eksplisit',
+'#B. Tujuan & materi','Tujuan Pembelajaran (kompetensi + konten, terukur, bermakna)','Topik / materi kontekstual dan lintas disiplin',
+'#C. Kerangka pembelajaran','Praktik pedagogis: pendekatan, model, dan metode berpusat pada murid (PBL, PjBL, inkuiri, dll.)',
+'Kemitraan pembelajaran direncanakan','Lingkungan pembelajaran (fisik, psikologis, budaya belajar) direncanakan',
+'Pemanfaatan teknologi digital direncanakan',
+'#D. Pengalaman belajar (berkesadaran, bermakna, menggembirakan)','Kegiatan awal: pertanyaan pemantik dan apersepsi',
+'Kegiatan inti – Memahami: eksplorasi dan pembangunan konsep','Kegiatan inti – Mengaplikasi: pemecahan masalah / projek / produk',
+'Kegiatan inti – Merefleksi: refleksi proses dan hasil belajar','Kegiatan penutup: kesimpulan, refleksi, umpan balik, tindak lanjut',
+'Rancangan kegiatan memenuhi prinsip berkesadaran, bermakna, dan menggembirakan',
+'#E. Asesmen','Asesmen awal (diagnostik)','Asesmen formatif selama proses','Asesmen sumatif','Instrumen dan rubrik asesmen',
+'Rencana pembelajaran berdiferensiasi: remedial dan pengayaan',
+'#F. Media & sumber belajar','Media / alat','Bahan','Sumber belajar (termasuk lingkungan sekitar dan sumber digital)']},
+{k:'F3',n:'3. Observasi Pembelajaran',t:'PELAKSANAAN PEMBELAJARAN MENDALAM MELALUI OBSERVASI KELAS',i:[
+'#A. Kegiatan awal','Menyiapkan fisik, psikis, dan suasana belajar yang menyenangkan (berkesadaran)','Menyampaikan tujuan dan kebermaknaan pembelajaran bagi kehidupan murid',
+'Apersepsi: mengaitkan dengan pengalaman dan pengetahuan awal murid','Mengajukan pertanyaan pemantik yang menumbuhkan rasa ingin tahu dan penalaran',
+'Aktivitas pemantik yang menggembirakan dan terkait materi',
+'#B.1 Penguasaan materi','Menyesuaikan materi dengan tujuan pembelajaran','Mengaitkan materi dengan disiplin lain, perkembangan Iptek, dan kehidupan nyata',
+'Menyajikan materi sistematis (mudah ke sulit, konkret ke abstrak)',
+'#B.2 Praktik pedagogis','Pembelajaran sesuai tujuan dan kompetensi yang dicapai','Pembelajaran berpusat pada murid (model/metode kolaboratif, kontekstual)',
+'Pembelajaran berdiferensiasi sesuai kebutuhan murid','Menguasai dan mengelola kelas dengan baik','Sesuai alokasi waktu yang direncanakan',
+'Menumbuhkan kebiasaan positif (nurturant effect)',
+'#B.3 Pengalaman belajar: Memahami','Mendorong murid mengamati / mengeksplorasi fenomena atau masalah','Memancing murid bertanya',
+'Membangun pemahaman konsep, bukan sekadar hafalan',
+'#B.4 Pengalaman belajar: Mengaplikasi','Murid mengumpulkan dan mengolah informasi / data','Murid menerapkan pengetahuan untuk memecahkan masalah atau membuat karya / produk',
+'Mendorong berpikir kritis dan kreatif','Kerja kolaboratif dengan peran yang jelas','Murid mengomunikasikan hasil secara lisan maupun tertulis',
+'#B.5 Pengalaman belajar: Merefleksi','Murid merefleksikan proses dan hasil belajarnya','Guru dan teman memberi umpan balik yang membangun',
+'#B.6 Lingkungan & kemitraan pembelajaran','Lingkungan fisik dan psikologis aman, nyaman, inklusif','Budaya belajar positif dan kolaboratif',
+'Memanfaatkan lingkungan sekitar sebagai sumber belajar','Melibatkan mitra (orang tua, komunitas, narasumber) bila relevan',
+'#B.7 Sumber belajar, media & digital','Terampil memanfaatkan sumber belajar','Terampil menggunakan media pembelajaran',
+'Media menarik dan kontekstual','Melibatkan murid dalam pemanfaatan sumber belajar dan media','Memanfaatkan teknologi digital secara tepat guna dan etis (bila tersedia)',
+'#B.8 Keterlibatan murid','Partisipasi aktif melalui interaksi guru, murid, dan sumber belajar','Merespons positif partisipasi murid','Bersikap terbuka terhadap respons murid',
+'Hubungan pribadi yang kondusif','Menumbuhkan keceriaan dan antusiasme (menggembirakan)',
+'#B.9 Asesmen selama pembelajaran','Mengamati sikap dan perilaku murid','Menilai keterampilan / proses murid (individu dan kelompok)',
+'Mendokumentasikan hasil pengamatan','Memberi umpan balik formatif yang bermakna',
+'#B.10 Bahasa','Bahasa lisan jelas dan lancar','Bahasa tulis baik dan benar','Pesan dan gaya penyampaian sesuai',
+'#C. Kegiatan penutup','Refleksi bersama murid secara efektif','Menyimpulkan pembelajaran bersama murid','Memberi umpan balik dan tindak lanjut (penugasan bermakna, remedial, pengayaan)',
+'Menyampaikan rencana pembelajaran berikutnya dan menutup dengan positif',
+'#D. Dimensi Profil Lulusan yang tampak pada murid','Keimanan dan ketakwaan kepada Tuhan YME','Kewargaan','Penalaran kritis','Kreativitas','Kolaborasi','Kemandirian','Kesehatan','Komunikasi']},
+{k:'F4',n:'4. Penilaian Proses & Hasil',t:'PENILAIAN PROSES DAN HASIL BELAJAR PESERTA DIDIK',i:[
+'#A. Perencanaan asesmen','Buku / daftar nilai (manual atau digital)','Perencanaan asesmen selaras Tujuan Pembelajaran dan KKTP',
+'Asesmen diagnostik kognitif','Asesmen diagnostik non-kognitif',
+'#B. Asesmen formatif','Observasi proses belajar','Tanya jawab / tes lisan','Penugasan / kuis','Jurnal refleksi atau portofolio murid','Umpan balik dan tindak lanjut hasil formatif',
+'#C. Asesmen sumatif','Sumatif lingkup materi','Sumatif tengah semester (bila dilaksanakan)','Sumatif akhir semester','Sumatif akhir tahun',
+'#D. Ragam teknik asesmen','Tes tertulis','Tes lisan','Penugasan','Kinerja / praktik / projek / produk / portofolio','Asesmen kegiatan kokurikuler (bila ada)',
+'Pengamatan sikap dan Dimensi Profil Lulusan (observasi, penilaian diri, antarteman)',
+'#E. Pengolahan & pelaporan','Pengolahan nilai capaian Tujuan Pembelajaran berdasar KKTP','Deskripsi capaian kompetensi murid','Deskripsi perkembangan Dimensi Profil Lulusan',
+'#F. Tindak lanjut','Remedial','Pengayaan','Analisis hasil asesmen formatif dan sumatif','Bank soal / instrumen dan rubrik asesmen']}];
+F.forEach(f=>{let n=0;f.r=f.i.map(t=>t[0]=='#'?{h:1,t:t.slice(1)}:{c:f.k+'.'+(++n),t});f.items=f.r.filter(x=>!x.h)});
+const DEF={nama_sekolah:'SD Negeri 2 Medang Sari',kepsek:'Sujargo, S.Pd.SD',nip_kepsek:'19710904 200604 1 015',pengawas:'Winoto, S.Pd.SD',nip_pengawas:'19690815 199410 1 001',kota:'Kab. Kotawaringin Barat',tahun:'2026/2027'};
+const pred=n=>n>=91?'Amat Baik':n>=81?'Baik':n>=71?'Cukup':'Kurang';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5),today=()=>new Date().toISOString().slice(0,10);
+/* ===== DATA ===== */
+let URL_=localStorage.sv_url||'',PIN=sessionStorage.sv_pin||'',S={guru:[],sup:[],set:{}},cur=null,view='sup';
+async function api(a,d){
+ if(!URL_)return local(a,d);
+ const r=await fetch(URL_,{method:'POST',body:JSON.stringify({action:a,pin:PIN,data:d})}),j=await r.json();
+ if(!j.ok)throw new Error(j.error);return j.data}
+function local(a,d){const L=JSON.parse(localStorage.sv_db||'{"guru":[],"sup":[],"set":{}}'),up=(k,o)=>{const i=L[k].findIndex(x=>x.ID==o.ID);i<0?L[k].push(o):L[k][i]=o};
+ if(a=='saveGuru')up('guru',d);if(a=='delGuru')L.guru=L.guru.filter(x=>x.ID!=d.ID);if(a=='saveSup')up('sup',d);
+ if(a=='delSup')L.sup=L.sup.filter(x=>x.ID!=d.ID);if(a=='saveSet')Object.assign(L.set,d);
+ localStorage.sv_db=JSON.stringify(L);return L}
+const st=()=>({...DEF,...S.set});
+async function load(){S=await api('getAll');S.set=S.set||{};S.guru=S.guru||[];S.sup=S.sup||[]}
+async function act(a,d){try{await api(a,d);await load();return 1}catch(e){alert('Gagal: '+e.message)}}
+/* ===== UI ===== */
+function nav(){const m=[['sup','Supervisi'],['his','Riwayat'],['rek','Rekap'],['gur','Guru'],['set','Pengaturan']];
+ $('#nav').innerHTML=m.map(x=>`<button class="${view==x[0]?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');
+ $('#sch').textContent=st().nama_sekolah+' • TA '+st().tahun+(URL_?' • Google Sheets':' • Mode lokal (demo)')}
+function go(v){view=v;if(v=='sup'&&!cur)newSup(F[0].k);nav();({sup:vSup,his:vHis,rek:vRek,gur:vGur,set:vSet})[v]()}
+function login(msg){$('#nav').innerHTML='';$('#v').innerHTML=`<div class="card" style="max-width:520px;margin:30px auto"><h3>Sambungkan ke Google Sheets</h3>
+<p class="note">${msg||'Tempel URL Web App (Apps Script) dan PIN. Kosongkan URL untuk mencoba mode lokal (data hanya di browser ini).'}</p>
+<label>URL Web App (/exec)</label><input id="lu" value="${esc(URL_)}"><label>PIN</label><input id="lp" type="password" placeholder="PIN awal 1234">
+<p><button class="btn" onclick="doLogin()">Masuk</button></p></div>`}
+async function doLogin(){URL_=$('#lu').value.trim();PIN=$('#lp').value;localStorage.sv_url=URL_;sessionStorage.sv_pin=PIN;
+ try{await load();go('sup')}catch(e){login('Gagal: '+e.message)}}
+function newSup(k){cur={ID:uid(),Tanggal:today(),Form:k,Guru:'',KelasMapel:'',Tahap:'Tahap I',CatatanKS:'',TindakLanjut:'',CatatanPengawas:'',sc:{}}}
+function calc(c){const f=F.find(x=>x.k==c.Form),tot=f.items.reduce((a,x)=>a+(+c.sc[x.c]||0),0),mx=f.items.length*4,n=mx?Math.round(tot/mx*1000)/10:0;
+ return{tot,mx,n,kosong:f.items.filter(x=>c.sc[x.c]==null).length}}
+function vSup(){const f=F.find(x=>x.k==cur.Form);
+ $('#v').innerHTML=`<div class="tabs">${F.map(x=>`<button class="btn ${x.k==cur.Form?'':'s'}" onclick="chForm('${x.k}')">${x.n}</button>`).join('')}</div>
+<div class="card"><b>INSTRUMEN SUPERVISI AKADEMIK – ${f.t}</b><div class="g">
+<div><label>Guru</label><select onchange="pickGuru(this.value)"><option value="">– pilih guru –</option>${S.guru.map(g=>`<option ${g.Nama==cur.Guru?'selected':''}>${esc(g.Nama)}</option>`).join('')}</select></div>
+<div><label>Kelas / Mapel</label><input value="${esc(cur.KelasMapel)}" oninput="cur.KelasMapel=this.value"></div>
+<div><label>Tahap</label><input list="th" value="${esc(cur.Tahap)}" oninput="cur.Tahap=this.value"><datalist id="th"><option>Tahap I<option>Tahap II<option>Tahap III</datalist></div>
+<div><label>Tanggal</label><input type="date" value="${cur.Tanggal}" oninput="cur.Tanggal=this.value"></div></div></div>
+<div class="card wrap"><table><tr><th rowspan=2>No</th><th rowspan=2>Fokus Pengamatan</th><th colspan=4 class="c">Ada (skor)</th><th rowspan=2 class="c">Tidak Ada</th></tr><tr><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th></tr>
+${f.r.map(x=>x.h?`<tr class="h"><td colspan=7>${esc(x.t)}</td></tr>`:`<tr><td>${x.c.split('.')[1]}</td><td>${esc(x.t)}</td>${[1,2,3,4,0].map(v=>`<td class="c"><input type="radio" style="width:auto" name="r${x.c}" ${cur.sc[x.c]===v?'checked':''} onchange="setSc('${x.c}',${v})"></td>`).join('')}</tr>`).join('')}</table>
+<p class="note">Skala: 1 = kurang, 2 = cukup, 3 = baik, 4 = sangat baik; "Tidak Ada" bernilai 0.</p></div>
+<div class="nilai" id="nl"></div>
+<div class="card"><label>Catatan KS (analisis kekuatan dan kelemahan hasil supervisi)</label><textarea oninput="cur.CatatanKS=this.value">${esc(cur.CatatanKS)}</textarea>
+<label>Tindak lanjut KS</label><textarea oninput="cur.TindakLanjut=this.value">${esc(cur.TindakLanjut)}</textarea>
+<label>Catatan pengawas</label><textarea oninput="cur.CatatanPengawas=this.value">${esc(cur.CatatanPengawas)}</textarea>
+<p><button class="btn" onclick="saveSup()">Simpan ke database</button> <button class="btn s" onclick="newSup(cur.Form);vSup()">Form baru</button></p></div>`;nl()}
+function nl(){const c=calc(cur);$('#nl').innerHTML=`<span>Skor ${c.tot} / ${c.mx}</span><span>NILAI = ${c.n}</span><span class="tag">${pred(c.n)}</span>${c.kosong?`<span class="note">${c.kosong} butir belum diisi</span>`:''}`}
+function setSc(c,v){cur.sc[c]=v;nl()}
+function chForm(k){cur.Form=k;cur.sc={};vSup()}
+function pickGuru(n){cur.Guru=n;const g=S.guru.find(x=>x.Nama==n);if(g&&!cur.KelasMapel)cur.KelasMapel=g.KelasMapel;vSup()}
+async function saveSup(){if(!cur.Guru)return alert('Pilih guru terlebih dahulu (tambahkan di menu Guru).');const c=calc(cur);
+ if(c.kosong&&!confirm(c.kosong+' butir belum diisi dan dihitung 0. Tetap simpan?'))return;
+ const o={...cur,Nilai:c.n,Predikat:pred(c.n),Skor:JSON.stringify(cur.sc),Diubah:new Date().toISOString()};delete o.sc;
+ if(await act('saveSup',o)){alert('Tersimpan. Nilai '+c.n+' ('+pred(c.n)+')');newSup(cur.Form);vSup()}}
+function parse(r){let s={};try{s=JSON.parse(r.Skor||'{}')}catch(e){}return{...r,sc:s}}
+function vHis(){const L=[...S.sup].sort((a,b)=>String(b.Tanggal).localeCompare(a.Tanggal));
+ $('#v').innerHTML=`<div class="card wrap"><table><tr><th>Tanggal</th><th>Instrumen</th><th>Guru</th><th>Tahap</th><th>Nilai</th><th></th></tr>
+${L.map(r=>`<tr><td>${esc(r.Tanggal)}</td><td>${esc((F.find(f=>f.k==r.Form)||{}).n)}</td><td>${esc(r.Guru)}</td><td>${esc(r.Tahap)}</td><td>${r.Nilai} <span class="tag">${esc(r.Predikat)}</span></td>
+<td><button class="btn sm s" onclick="edit('${r.ID}')">Ubah</button> <button class="btn sm" onclick="prn('${r.ID}')">Cetak</button> <button class="btn sm d" onclick="delSup('${r.ID}')">Hapus</button></td></tr>`).join('')||'<tr><td colspan=6>Belum ada data.</td></tr>'}</table></div>`}
+function edit(id){cur=parse(S.sup.find(x=>x.ID==id));go('sup')}
+async function delSup(id){if(confirm('Hapus data supervisi ini?'))if(await act('delSup',{ID:id}))vHis()}
+function prn(id){const r=parse(S.sup.find(x=>x.ID==id)),f=F.find(x=>x.k==r.Form),c=calc(r),s=st(),ck=(x,v)=>r.sc[x]===v?'✓':'';
+ $('#pr').innerHTML=`<div style="text-align:center"><b>INSTRUMEN SUPERVISI AKADEMIK<br>OLEH KEPALA SEKOLAH<br>${f.t}</b></div><br>
+<table style="border:0"><tr><td style="border:0">Nama Sekolah</td><td style="border:0">: ${esc(s.nama_sekolah)}</td></tr><tr><td style="border:0">Kelas / Mapel</td><td style="border:0">: ${esc(r.KelasMapel)}</td></tr>
+<tr><td style="border:0">Nama Guru</td><td style="border:0">: ${esc(r.Guru)}</td></tr><tr><td style="border:0">Tahap</td><td style="border:0">: ${esc(r.Tahap)}</td></tr></table><br>
+<table><tr><th rowspan=2>No</th><th rowspan=2>Fokus Pengamatan</th><th colspan=4>Ada</th><th rowspan=2>Tidak Ada</th></tr><tr><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+${f.r.map(x=>x.h?`<tr class="h"><td colspan=7><b>${esc(x.t)}</b></td></tr>`:`<tr><td>${x.c.split('.')[1]}</td><td>${esc(x.t)}</td>${[1,2,3,4,0].map(v=>`<td style="text-align:center">${ck(x.c,v)}</td>`).join('')}</tr>`).join('')}</table>
+<p><b>NILAI = ${c.tot} / ${c.mx} × 100 = ${c.n} (${pred(c.n)})</b></p><p><b>Catatan KS (Analisis Kekuatan dan Kelemahan Hasil Supervisi):</b><br>${esc(r.CatatanKS).replace(/\n/g,'<br>')}</p>
+<p><b>Tindak Lanjut KS:</b><br>${esc(r.TindakLanjut).replace(/\n/g,'<br>')}</p><p><b>Catatan Pengawas:</b><br>${esc(r.CatatanPengawas).replace(/\n/g,'<br>')}</p>
+<p style="text-align:right">${esc(s.kota)}, ${esc(r.Tanggal)}</p><table style="border:0"><tr><td style="border:0;width:50%">Pengawas,<br><br><br><br><u>${esc(s.pengawas)}</u><br>NIP. ${esc(s.nip_pengawas)}</td>
+<td style="border:0">Kepala Sekolah,<br><br><br><br><u>${esc(s.kepsek)}</u><br>NIP. ${esc(s.nip_kepsek)}</td></tr></table>`;print()}
+function vRek(){const by={};S.sup.forEach(r=>{(by[r.Guru]=by[r.Guru]||{})[r.Form]=r});
+ const rows=Object.keys(by).map(g=>{const v=F.map(f=>by[g][f.k]?+by[g][f.k].Nilai:null),a=v.filter(x=>x!=null);return{g,v,avg:a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:null}});
+ const weak=F.map(f=>{const rs=S.sup.filter(r=>r.Form==f.k).map(parse);if(!rs.length)return'';
+  const l=f.items.map(x=>({t:x.t,a:rs.reduce((s,r)=>s+(+r.sc[x.c]||0),0)/rs.length})).sort((a,b)=>a.a-b.a).slice(0,5);
+  return`<h4>${f.n} <span class="note">(${rs.length} data)</span></h4><ol>${l.map(x=>`<li>${esc(x.t)} – rata-rata ${x.a.toFixed(1)}/4</li>`).join('')}</ol>`}).join('');
+ $('#v').innerHTML=`<div class="card wrap"><b>Nilai terbaru per guru</b><table><tr><th>Guru</th>${F.map(f=>`<th>${f.n}</th>`).join('')}<th>Rata-rata</th></tr>
+${rows.map(r=>`<tr><td>${esc(r.g)}</td>${r.v.map(x=>`<td>${x??'–'}</td>`).join('')}<td><b>${r.avg??'–'}</b> ${r.avg!=null?`<span class="tag">${pred(r.avg)}</span>`:''}</td></tr>`).join('')||'<tr><td colspan=6>Belum ada data.</td></tr>'}</table>
+<p><button class="btn s" onclick="csv()">Unduh CSV</button></p></div><div class="card"><b>Lima butir terlemah per instrumen (bahan pembinaan)</b>${weak||'<p class="note">Belum ada data.</p>'}</div>`}
+function csv(){const h=['Tanggal','Instrumen','Guru','KelasMapel','Tahap','Nilai','Predikat'],q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+ const t=[h.map(q).join(',')].concat(S.sup.map(r=>[r.Tanggal,r.Form,r.Guru,r.KelasMapel,r.Tahap,r.Nilai,r.Predikat].map(q).join(','))).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='rekap-supervisi.csv';a.click()}
+function vGur(){$('#v').innerHTML=`<div class="card"><b>Tambah guru</b><div class="g"><div><label>Nama</label><input id="gn"></div><div><label>NIP</label><input id="gp"></div>
+<div><label>Kelas / Mapel</label><input id="gk"></div><div><label>Jabatan</label><input id="gj" value="Guru Kelas"></div></div><p><button class="btn" onclick="addGuru()">Simpan</button></p></div>
+<div class="card wrap"><table><tr><th>Nama</th><th>NIP</th><th>Kelas / Mapel</th><th>Jabatan</th><th></th></tr>${S.guru.map(g=>`<tr><td>${esc(g.Nama)}</td><td>${esc(g.NIP)}</td><td>${esc(g.KelasMapel)}</td><td>${esc(g.Jabatan)}</td>
+<td><button class="btn sm d" onclick="delGuru('${g.ID}')">Hapus</button></td></tr>`).join('')}</table></div>`}
+async function addGuru(){if(!$('#gn').value.trim())return;if(await act('saveGuru',{ID:uid(),Nama:$('#gn').value.trim(),NIP:$('#gp').value,KelasMapel:$('#gk').value,Jabatan:$('#gj').value}))vGur()}
+async function delGuru(id){if(confirm('Hapus guru ini? Data supervisinya tetap tersimpan.'))if(await act('delGuru',{ID:id}))vGur()}
+function vSet(){const s=st(),K=[['nama_sekolah','Nama sekolah'],['tahun','Tahun ajaran'],['kota','Kabupaten / kota'],['kepsek','Kepala sekolah'],['nip_kepsek','NIP kepala sekolah'],['pengawas','Pengawas'],['nip_pengawas','NIP pengawas']];
+ $('#v').innerHTML=`<div class="card"><div class="g">${K.map(k=>`<div><label>${k[1]}</label><input id="s_${k[0]}" value="${esc(s[k[0]])}"></div>`).join('')}</div>
+<p><button class="btn" onclick="saveSet()">Simpan pengaturan</button></p></div>
+<div class="card"><label>Ganti PIN</label><input id="np" type="password"><p><button class="btn s" onclick="chPin()">Ganti PIN</button> <button class="btn s" onclick="sessionStorage.clear();PIN='';login()">Ganti koneksi / keluar</button></p></div>`}
+async function saveSet(){const d={};['nama_sekolah','tahun','kota','kepsek','nip_kepsek','pengawas','nip_pengawas'].forEach(k=>d[k]=$('#s_'+k).value);if(await act('saveSet',d)){nav();alert('Tersimpan.')}}
+async function chPin(){const p=$('#np').value;if(p.length<4)return alert('PIN minimal 4 karakter.');if(URL_){try{await api('setPin',{pin:p});PIN=p;sessionStorage.sv_pin=p;alert('PIN diganti.')}catch(e){alert(e.message)}}else alert('Mode lokal tidak memakai PIN.')}
+(async()=>{if(URL_&&!PIN)return login();try{await load();go('sup')}catch(e){login(URL_?'Gagal: '+e.message:'')}if(!URL_&&!localStorage.sv_seen){localStorage.sv_seen=1;login()}})();
+</script></body></html>
